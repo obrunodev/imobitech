@@ -144,6 +144,35 @@ ENV/
 env.bak/
 venv.bak/
 
+# UV cache
+.uv_cache/
+
+# Django specific
+staticfiles/
+media/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Translation compiled files
+*.mo
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
 # Spyder project settings
 .spyderproject
 .spyproject

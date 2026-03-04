@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}{% trans "Home - Imobitech" %}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-4">{% trans "Welcome to Imobitech" %}</h1>
+        <p class="lead mb-5">{% trans "The most modern and efficient way to buy, sell and rent properties" %}</p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="search-form">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control form-control-lg" placeholder="{% trans 'Enter neighborhood or city...' %}">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select form-select-lg">
+                                    <option value="">{% trans "Property Type" %}</option>
+                                    <option value="apartamento">{% trans "Apartment" %}</option>
+                                    <option value="casa">{% trans "House" %}</option>
+                                    <option value="studio">{% trans "Studio" %}</option>
+                                    <option value="cobertura">{% trans "Penthouse" %}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button type="submit" class="btn btn-light btn-lg w-100">
+                                    <i class="bi bi-search"></i> {% trans "Search" %}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">{% trans "Our Advantages" %}</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-building"></i>
+                    <h4>{% trans "Over 1000 Properties" %}</h4>
+                    <p>{% trans "Large portfolio of residential and commercial properties in São Paulo and region." %}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-person-check"></i>
+                    <h4>{% trans "Personalized Service" %}</h4>
+                    <p>{% trans "Specialized brokers to help you find perfect property." %}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <i class="bi bi-cash-stack"></i>
+                    <h4>{% trans "Easy Financing" %}</h4>
+                    <p>{% trans "Partnerships with major banks to get best conditions." %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Properties -->
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3">{% trans "Featured This Week" %}</h2>
+            <a href="{% url 'imoveis:list' %}" class="btn btn-primary">{% trans "View All" %}</a>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card property-card">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop" class="card-img-top" alt="Modern Apartment">
+                        <div class="price-badge">R$ 350.000</div>
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-danger">NEW</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{% trans "Modern Apartment Downtown" %}</h5>
+                        <p class="card-text text-muted small">
+                            <i class="bi bi-geo-alt"></i> {% trans "Downtown, São Paulo" %}
+                        </p>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <i class="bi bi-door-closed text-primary"></i>
+                                <div class="small">{% trans "2 bedrooms" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-droplet text-primary"></i>
+                                <div class="small">{% trans "1 bathroom" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-rulers text-primary"></i>
+                                <div class="small">65m²</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card property-card">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&h=300&fit=crop" class="card-img-top" alt="Spacious House">
+                        <div class="price-badge">R$ 580.000</div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{% trans "Spacious House with Garden" %}</h5>
+                        <p class="card-text text-muted small">
+                            <i class="bi bi-geo-alt"></i> {% trans "Jardins, São Paulo" %}
+                        </p>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <i class="bi bi-door-closed text-primary"></i>
+                                <div class="small">{% trans "3 bedrooms" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-droplet text-primary"></i>
+                                <div class="small">{% trans "2 bathrooms" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-rulers text-primary"></i>
+                                <div class="small">120m²</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card property-card">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&h=300&fit=crop" class="card-img-top" alt="Luxury Penthouse">
+                        <div class="price-badge">R$ 1.200.000</div>
+                        <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-warning text-dark">EXCLUSIVE</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{% trans "Penthouse with Pool" %}</h5>
+                        <p class="card-text text-muted small">
+                            <i class="bi bi-geo-alt"></i> {% trans "Morumbi, São Paulo" %}
+                        </p>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <i class="bi bi-door-closed text-primary"></i>
+                                <div class="small">{% trans "4 bedrooms" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-droplet text-primary"></i>
+                                <div class="small">{% trans "3 bathrooms" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-rulers text-primary"></i>
+                                <div class="small">200m²</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 text-center">
+    <div class="container">
+        <h2 class="mb-4">{% trans "Ready to find your dream property?" %}</h2>
+        <p class="lead mb-4">{% trans "Talk to one of our specialized brokers" %}</p>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <button class="btn btn-primary btn-lg me-md-2">
+                        <i class="bi bi-telephone"></i> (11) 9999-8888
+                    </button>
+                    <button class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-whatsapp"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

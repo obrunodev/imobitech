@@ -1,0 +1,283 @@
+# Portuguese (Brazil) translation for Imobitech
+# This file is distributed under the same license as the Imobitech package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Imobitech\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-04 00:19-0300\n"
+"PO-Revision-Date: 2026-03-03 22:30-0300\n"
+"Last-Translator: Bruno <bruno@example.com>\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: apps/core/templates/core/home.html:5
+msgid "Home - Imobitech"
+msgstr "Página Inicial - Imobitech"
+
+#: apps/core/templates/core/home.html:11
+msgid "Welcome to Imobitech"
+msgstr "Bem-vindo à Imobitech"
+
+#: apps/core/templates/core/home.html:12
+msgid "The most modern and efficient way to buy, sell and rent properties"
+msgstr "A forma mais moderna e eficiente de comprar, vender e alugar imóveis"
+
+#: apps/core/templates/core/home.html:19
+msgid "Enter neighborhood or city..."
+msgstr "Digite o bairro ou cidade..."
+
+#: apps/core/templates/core/home.html:23
+msgid "Property Type"
+msgstr "Tipo de imóvel"
+
+#: apps/core/templates/core/home.html:24
+#: apps/imoveis/templates/imoveis/lista.html:25
+msgid "Apartment"
+msgstr "Apartamento"
+
+#: apps/core/templates/core/home.html:25
+#: apps/imoveis/templates/imoveis/lista.html:26
+msgid "House"
+msgstr "Casa"
+
+#: apps/core/templates/core/home.html:26
+#: apps/imoveis/templates/imoveis/lista.html:27
+msgid "Studio"
+msgstr "Studio"
+
+#: apps/core/templates/core/home.html:27
+#: apps/imoveis/templates/imoveis/lista.html:28
+msgid "Penthouse"
+msgstr "Cobertura"
+
+#: apps/core/templates/core/home.html:32
+msgid "Search"
+msgstr "Buscar"
+
+#: apps/core/templates/core/home.html:46
+msgid "Our Advantages"
+msgstr "Nossos Diferenciais"
+
+#: apps/core/templates/core/home.html:51
+msgid "Over 1000 Properties"
+msgstr "Mais de 1000 Imóveis"
+
+#: apps/core/templates/core/home.html:52
+msgid ""
+"Large portfolio of residential and commercial properties in São Paulo and "
+"region."
+msgstr ""
+"Amlo portfólio de imóveis residenciais e comerciais em São Paulo e região."
+
+#: apps/core/templates/core/home.html:58
+msgid "Personalized Service"
+msgstr "Atendimento Personalizado"
+
+#: apps/core/templates/core/home.html:59
+msgid "Specialized brokers to help you find perfect property."
+msgstr ""
+"Corretores especializados para te ajudar a encontrar o imóvel perfeito."
+
+#: apps/core/templates/core/home.html:65
+msgid "Easy Financing"
+msgstr "Financiamento Facilitado"
+
+#: apps/core/templates/core/home.html:66
+msgid "Partnerships with major banks to get best conditions."
+msgstr "Parcerias com os principais bancos para obter as melhores condições."
+
+#: apps/core/templates/core/home.html:77
+msgid "Featured This Week"
+msgstr "Destaques da Semana"
+
+#: apps/core/templates/core/home.html:78
+msgid "View All"
+msgstr "Ver Todos"
+
+#: apps/core/templates/core/home.html:92
+msgid "Modern Apartment Downtown"
+msgstr "Apartamento Moderno no Centro"
+
+#: apps/core/templates/core/home.html:94
+msgid "Downtown, São Paulo"
+msgstr "Centro, São Paulo"
+
+#: apps/core/templates/core/home.html:99
+msgid "2 bedrooms"
+msgstr "2 quartos"
+
+#: apps/core/templates/core/home.html:103
+msgid "1 bathroom"
+msgstr "1 banheiro"
+
+#: apps/core/templates/core/home.html:121
+msgid "Spacious House with Garden"
+msgstr "Casa Espaciosa com Jardim"
+
+#: apps/core/templates/core/home.html:123
+msgid "Jardins, São Paulo"
+msgstr "Jardins, São Paulo"
+
+#: apps/core/templates/core/home.html:128
+msgid "3 bedrooms"
+msgstr "3 quartos"
+
+#: apps/core/templates/core/home.html:132
+msgid "2 bathrooms"
+msgstr "2 banheiros"
+
+#: apps/core/templates/core/home.html:153
+msgid "Penthouse with Pool"
+msgstr "Cobertura com Piscina"
+
+#: apps/core/templates/core/home.html:155
+msgid "Morumbi, São Paulo"
+msgstr "Morumbi, São Paulo"
+
+#: apps/core/templates/core/home.html:160
+msgid "4 bedrooms"
+msgstr "4 quartos"
+
+#: apps/core/templates/core/home.html:164
+msgid "3 bathrooms"
+msgstr "3 banheiros"
+
+#: apps/core/templates/core/home.html:181
+msgid "Ready to find your dream property?"
+msgstr "Pronto para encontrar seu imóvel dos sonhos?"
+
+#: apps/core/templates/core/home.html:182
+msgid "Talk to one of our specialized brokers"
+msgstr "Fale com um de nossos corretores especializados"
+
+#: apps/imoveis/templates/imoveis/lista.html:5
+msgid "Properties - Imobitech"
+msgstr "Imóveis - Imobitech"
+
+#: apps/imoveis/templates/imoveis/lista.html:11
+msgid "Find Your Dream Property"
+msgstr "Encontre seu Imóvel dos Sonhos"
+
+#: apps/imoveis/templates/imoveis/lista.html:12
+msgid "More than 6 properties available in São Paulo"
+msgstr "Mais de 6 imóveis disponíveis em São Paulo"
+
+#: apps/imoveis/templates/imoveis/lista.html:22
+msgid "Type"
+msgstr "Tipo"
+
+#: apps/imoveis/templates/imoveis/lista.html:24
+msgid "All types"
+msgstr "Todos os tipos"
+
+#: apps/imoveis/templates/imoveis/lista.html:32
+msgid "Neighborhood"
+msgstr "Bairro"
+
+#: apps/imoveis/templates/imoveis/lista.html:33
+msgid "Enter neighborhood"
+msgstr "Digite o bairro"
+
+#: apps/imoveis/templates/imoveis/lista.html:36
+msgid "Min Price"
+msgstr "Preço Mínimo"
+
+#: apps/imoveis/templates/imoveis/lista.html:40
+msgid "Max Price"
+msgstr "Preço Máximo"
+
+#: apps/imoveis/templates/imoveis/lista.html:45
+msgid "Search Properties"
+msgstr "Buscar Imóveis"
+
+#: apps/imoveis/templates/imoveis/lista.html:58
+msgid "Available Properties"
+msgstr "Imóveis Disponíveis"
+
+#: apps/imoveis/templates/imoveis/lista.html:63
+msgid "Grid"
+msgstr ""
+
+#: apps/imoveis/templates/imoveis/lista.html:66
+msgid "List"
+msgstr ""
+
+#: apps/imoveis/templates/imoveis/lista.html:92
+msgid "bedrooms"
+msgstr "quartos"
+
+#: apps/imoveis/templates/imoveis/lista.html:96
+msgid "bathrooms"
+msgstr "banheiros"
+
+#: apps/imoveis/templates/imoveis/lista.html:106
+msgid "View Details"
+msgstr "Ver Detalhes"
+
+#: apps/imoveis/templates/imoveis/lista.html:119
+msgid "Why choose Imobitech?"
+msgstr "Por que escolher a Imobitech?"
+
+#: apps/imoveis/templates/imoveis/lista.html:124
+msgid "Security"
+msgstr "Segurança"
+
+#: apps/imoveis/templates/imoveis/lista.html:125
+msgid "Secure transactions with monitoring at all business stages."
+msgstr "Transações seguras e acompanhamento em todas as etapas do negócio."
+
+#: apps/imoveis/templates/imoveis/lista.html:131
+msgid "Complete Support"
+msgstr "Suporte Completo"
+
+#: apps/imoveis/templates/imoveis/lista.html:132
+msgid "Specialized team to help you from search to delivery."
+msgstr "Equipe especializada para te ajudar desde a busca até a entrega."
+
+#: apps/imoveis/templates/imoveis/lista.html:138
+msgid "Best Prices"
+msgstr "Melhores Preços"
+
+#: apps/imoveis/templates/imoveis/lista.html:139
+msgid "Best market opportunities with special conditions."
+msgstr "As melhores oportunidades do mercado com condições especiais."
+
+#: apps/imoveis/templates/imoveis/lista.html:151
+msgid "Property Details"
+msgstr "Detalhes do Imóvel"
+
+#: imobitech/settings.py:118
+msgid "Portuguese (Brazil)"
+msgstr ""
+
+#: imobitech/settings.py:119
+msgid "English"
+msgstr ""
+
+#: templates/base.html:7
+msgid "Imobitech - Real Estate System"
+msgstr "Imobitech - Sistema Imobiliário"
+
+#: templates/base.html:33
+msgid "Properties"
+msgstr "Imóveis"
+
+#: templates/base.html:53
+msgid "About"
+msgstr "Sobre"
+
+#: templates/base.html:56
+msgid "Contact"
+msgstr "Contato"
+
+#: templates/base.html:86
+msgid "Modern real estate management system"
+msgstr "Sistema moderno de gestão imobiliária"
+
+#: templates/base.html:90
+msgid "All rights reserved."
+msgstr "Todos os direitos reservados."
