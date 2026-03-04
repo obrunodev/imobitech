@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}{{ property.title }} - {% trans "Imobitech" %}{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="container mt-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'properties:list' %}">{% trans "Properties" %}</a></li>
+        <li class="breadcrumb-item active">{{ property.title }}</li>
+    </ol>
+</nav>
+
+<!-- Property Details -->
+<section class="container mb-5">
+    <div class="row">
+        <!-- Images Gallery -->
+        <div class="col-lg-8 mb-4">
+            <div class="property-gallery">
+                {% if primary_image %}
+                <div class="main-image mb-3">
+                    <img src="{{ primary_image.image.url }}" class="img-fluid rounded" alt="{{ property.title }}">
+                </div>
+                {% endif %}
+                
+                {% if images.count > 1 %}
+                <div class="image-thumbnails">
+                    <div class="row g-2">
+                        {% for image in images %}
+                        <div class="col-3">
+                            <img src="{{ image.image.url }}" class="img-thumbnail" alt="{{ property.title }}" 
+                                 style="cursor: pointer; height: 80px; object-fit: cover; width: 100%;"
+                                 onclick="updateMainImage('{{ image.image.url }}')">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Property Info -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="h3 mb-3">{{ property.title }}</h1>
+                    
+                    <div class="mb-3">
+                        <span class="badge bg-primary fs-6">{{ property.get_property_type_display }}</span>
+                    </div>
+                    
+                    <div class="price-display mb-4">
+                        <h2 class="text-primary">{{ property.formatted_price }}</h2>
+                    </div>
+                    
+                    <div class="location mb-4">
+                        <p class="text-muted">
+                            <i class="bi bi-geo-alt"></i> 
+                            {{ property.neighborhood }}, {{ property.city }}
+                        </p>
+                    </div>
+                    
+                    <div class="property-features mb-4">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <i class="bi bi-door-closed text-primary fs-4"></i>
+                                <div class="small">{{ property.bedrooms }} {% trans "bedrooms" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-droplet text-primary fs-4"></i>
+                                <div class="small">{{ property.bathrooms }} {% trans "bathrooms" %}</div>
+                            </div>
+                            <div class="col-4">
+                                <i class="bi bi-rulers text-primary fs-4"></i>
+                                <div class="small">{{ property.area }}m²</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if request.user.is_superuser %}
+                    <div class="admin-actions mb-3">
+                        <div class="btn-group w-100">
+                            <a href="{% url 'properties:update' property.slug %}" class="btn btn-warning">
+                                <i class="bi bi-pencil"></i> {% trans "Edit" %}
+                            </a>
+                            <a href="{% url 'properties:delete' property.slug %}" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> {% trans "Delete" %}
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="property-meta">
+                        <small class="text-muted">
+                            {% trans "Listed on" %} {{ property.created_at|date:"d/m/Y" }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Description -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>{% trans "Description" %}</h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">{{ property.description|linebreaks }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Images Gallery -->
+    {% if images.count > 1 %}
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>{% trans "Photo Gallery" %}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        {% for image in images %}
+                        <div class="col-md-4">
+                            <div class="image-item">
+                                <img src="{{ image.image.url }}" class="img-fluid rounded" alt="{{ property.title }}"
+                                     data-bs-toggle="modal" data-bs-target="#imageModal" 
+                                     onclick="openImageModal('{{ image.image.url }}')">
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{ property.title }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" class="img-fluid" alt="{{ property.title }}">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back to Properties -->
+<section class="container mb-5">
+    <div class="text-center">
+        <a href="{% url 'properties:list' %}" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> {% trans "Back to Properties" %}
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function updateMainImage(imageUrl) {
+    document.querySelector('.main-image img').src = imageUrl;
+}
+
+function openImageModal(imageUrl) {
+    document.getElementById('modalImage').src = imageUrl;
+}
+</script>
+{% endblock %}

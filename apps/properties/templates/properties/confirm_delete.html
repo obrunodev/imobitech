@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}{% trans "Delete Property" %} - {% trans "Imobitech" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> {% trans "Delete Property" %}
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <strong>{% trans "Warning:" %}</strong> {% trans "This action cannot be undone." %}
+                    </div>
+                    
+                    <p>{% trans "Are you sure you want to delete the following property?" %}</p>
+                    
+                    <div class="border rounded p-3 mb-4 bg-light">
+                        <h5 class="mb-2">{{ property.title }}</h5>
+                        <p class="mb-1"><strong>{% trans "Type:" %}</strong> {{ property.get_property_type_display }}</p>
+                        <p class="mb-1"><strong>{% trans "Price:" %}</strong> {{ property.formatted_price }}</p>
+                        <p class="mb-1"><strong>{% trans "Location:" %}</strong> {{ property.neighborhood }}, {{ property.city }}</p>
+                        <p class="mb-0"><strong>{% trans "Area:" %}</strong> {{ property.area }}m²</p>
+                    </div>
+                    
+                    {% if property.images.count > 0 %}
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        {% blocktrans count count=property.images.count %}
+                        This will also delete {{ count }} image associated with this property.
+                        {% plural %}
+                        This will also delete {{ count }} images associated with this property.
+                        {% endblocktrans %}
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'properties:detail' property.slug %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> {% trans "Cancel" %}
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> {% trans "Delete Property" %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

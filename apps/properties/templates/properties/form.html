@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}{% if form.instance.pk %}{% trans "Edit Property" %}{% else %}{% trans "Add New Property" %}{% endif %} - {% trans "Imobitech" %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">
+                        {% if form.instance.pk %}
+                            <i class="bi bi-pencil-square"></i> {% trans "Edit Property" %}
+                        {% else %}
+                            <i class="bi bi-plus-circle"></i> {% trans "Add New Property" %}
+                        {% endif %}
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+                        
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Basic Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5>{% trans "Basic Information" %}</h5>
+                                <hr>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.title.id_for_label }}" class="form-label">
+                                    {% trans "Title" %} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.title }}
+                                {% if form.title.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.title.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.property_type.id_for_label }}" class="form-label">
+                                    {% trans "Property Type" %} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.property_type }}
+                                {% if form.property_type.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.property_type.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="{{ form.description.id_for_label }}" class="form-label">
+                                    {% trans "Description" %} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.description }}
+                                {% if form.description.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.description.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Pricing and Details -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5>{% trans "Pricing and Details" %}</h5>
+                                <hr>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ form.price.id_for_label }}" class="form-label">
+                                    {% trans "Price" %} (R$) <span class="text-danger">*</span>
+                                </label>
+                                {{ form.price }}
+                                {% if form.price.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.price.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ form.bedrooms.id_for_label }}" class="form-label">
+                                    {% trans "Bedrooms" %} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.bedrooms }}
+                                {% if form.bedrooms.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.bedrooms.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ form.bathrooms.id_for_label }}" class="form-label">
+                                    {% trans "Bathrooms" %} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.bathrooms }}
+                                {% if form.bathrooms.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.bathrooms.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="{{ form.area.id_for_label }}" class="form-label">
+                                    {% trans "Area" %} (m²) <span class="text-danger">*</span>
+                                </label>
+                                {{ form.area }}
+                                {% if form.area.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.area.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5>{% trans "Location" %}</h5>
+                                <hr>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.neighborhood.id_for_label }}" class="form-label">
+                                    {% trans "Neighborhood" %} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.neighborhood }}
+                                {% if form.neighborhood.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.neighborhood.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.city.id_for_label }}" class="form-label">
+                                    {% trans "City" %} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.city }}
+                                {% if form.city.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.city.errors.0 }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Images -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5>{% trans "Images" %}</h5>
+                                <hr>
+                                {{ image_formset.management_form }}
+                                
+                                <div id="image-formset">
+                                    {% for form in image_formset %}
+                                    <div class="image-form mb-3 border p-3 rounded">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <label for="{{ form.image.id_for_label }}" class="form-label">
+                                                    {% trans "Image" %} {% if forloop.first %}<span class="text-danger">*</span>{% endif %}
+                                                </label>
+                                                {{ form.image }}
+                                                {% if form.image.errors %}
+                                                <div class="text-danger small mt-1">
+                                                    {{ form.image.errors.0 }}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="form-check mt-4">
+                                                    {{ form.is_primary }}
+                                                    <label class="form-check-label" for="{{ form.is_primary.id_for_label }}">
+                                                        {% trans "Primary Image" %}
+                                                    </label>
+                                                </div>
+                                                {% if form.instance.pk %}
+                                                <div class="mt-2">
+                                                    <small class="text-muted">{% trans "Current image:" %}</small><br>
+                                                    <img src="{{ form.instance.image.url }}" class="img-thumbnail" style="max-height: 50px;">
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% if form.DELETE %}
+                                        <div class="form-check mt-2">
+                                            {{ form.DELETE }}
+                                            <label class="form-check-label" for="{{ form.DELETE.id_for_label }}">
+                                                {% trans "Delete this image" %}
+                                            </label>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5>{% trans "Status" %}</h5>
+                                <hr>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    {{ form.is_active }}
+                                    <label class="form-check-label" for="{{ form.is_active.id_for_label }}">
+                                        {% trans "Active" %} <small class="text-muted">({% trans "Visible to public" %})</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <a href="{% url 'properties:list' %}" class="btn btn-secondary">
+                                        <i class="bi bi-arrow-left"></i> {% trans "Cancel" %}
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-check-circle"></i> 
+                                        {% if form.instance.pk %}
+                                            {% trans "Update Property" %}
+                                        {% else %}
+                                            {% trans "Create Property" %}
+                                        {% endif %}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Add dynamic form functionality for image formset
+document.addEventListener('DOMContentLoaded', function() {
+    const addImageBtn = document.createElement('button');
+    addImageBtn.type = 'button';
+    addImageBtn.className = 'btn btn-outline-secondary btn-sm mt-2';
+    addImageBtn.innerHTML = '<i class="bi bi-plus"></i> {% trans "Add another image" %}';
+    
+    const imageFormset = document.getElementById('image-formset');
+    if (imageFormset) {
+        imageFormset.appendChild(addImageBtn);
+        
+        let formCount = parseInt(document.querySelector('#id_images-TOTAL_FORMS').value);
+        
+        addImageBtn.addEventListener('click', function() {
+            const emptyForm = document.querySelector('.image-form').cloneNode(true);
+            
+            // Update form indexes
+            emptyForm.innerHTML = emptyForm.innerHTML.replace(/__prefix__/g, formCount);
+            
+            // Clear values
+            emptyForm.querySelectorAll('input[type="file"], input[type="checkbox"]').forEach(input => {
+                if (input.type === 'file') {
+                    input.value = '';
+                } else if (input.type === 'checkbox') {
+                    input.checked = false;
+                }
+            });
+            
+            // Remove current image preview if exists
+            const currentImageDiv = emptyForm.querySelector('small.text-muted');
+            if (currentImageDiv) {
+                currentImageDiv.parentElement.remove();
+            }
+            
+            imageFormset.insertBefore(emptyForm, addImageBtn);
+            
+            formCount++;
+            document.querySelector('#id_images-TOTAL_FORMS').value = formCount;
+        });
+    }
+});
+</script>
+{% endblock %}

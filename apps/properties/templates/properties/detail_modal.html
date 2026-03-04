@@ -1,0 +1,49 @@
+{% load i18n %}
+
+<div class="property-detail-modal">
+    <div class="row">
+        <div class="col-md-6">
+            {% if primary_image %}
+                <img src="{{ primary_image.image.url }}" class="img-fluid rounded" alt="{{ property.title }}">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop" class="img-fluid rounded" alt="{{ property.title }}">
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h4>{{ property.title }}</h4>
+            <p class="text-muted">
+                <i class="bi bi-geo-alt"></i> {{ property.neighborhood }}, {{ property.city }}
+            </p>
+            
+            <div class="row text-center mb-3">
+                <div class="col-4">
+                    <i class="bi bi-door-closed text-primary"></i>
+                    <div class="small">{{ property.bedrooms }} {% trans "bedrooms" %}</div>
+                </div>
+                <div class="col-4">
+                    <i class="bi bi-droplet text-primary"></i>
+                    <div class="small">{{ property.bathrooms }} {% trans "bathrooms" %}</div>
+                </div>
+                <div class="col-4">
+                    <i class="bi bi-rulers text-primary"></i>
+                    <div class="small">{{ property.area }}m²</div>
+                </div>
+            </div>
+            
+            <p class="lead">{{ property.formatted_price }}</p>
+            
+            <p>{{ property.description|truncatewords:30 }}</p>
+            
+            <div class="d-flex gap-2">
+                <a href="{% url 'properties:detail' property.slug %}" class="btn btn-primary btn-sm">
+                    {% trans "View Full Details" %}
+                </a>
+                {% if request.user.is_superuser %}
+                <a href="{% url 'properties:update' property.slug %}" class="btn btn-warning btn-sm">
+                    <i class="bi bi-pencil"></i> {% trans "Edit" %}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

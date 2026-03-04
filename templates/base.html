@@ -30,7 +30,7 @@
             <div class="collapse navbar-collapse" :class="{'show': mobileMenu}">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'imoveis:list' %}">{% trans "Properties" %}</a>
+                        <a class="nav-link" href="{% url 'properties:list' %}">{% trans "Properties" %}</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" x-data="{ language: '{{ request.LANGUAGE_CODE }}' }">
